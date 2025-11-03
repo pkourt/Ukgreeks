@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Greeks - Coming Soon</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a modern, energetic feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Light gray background */
+        }
+        .card {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .cta-button {
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div class="card bg-white p-8 md:p-12 rounded-2xl max-w-lg w-full text-center">
+        
+        <!-- Logo/Title -->
+        <div class="flex justify-center items-center mb-6">
+            <!-- Simple SVG Icon representing UK/Greece or community -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-blue-600 mr-3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0-4.78-4.78M12 21l4.78-4.78M12 21v-8.25m4.78-4.78L12 12.75m0-8.25v8.25m-4.78 4.78L12 12.75" />
+            </svg>
+            <h1 class="text-3xl font-extrabold text-gray-800">UK Greeks</h1>
+        </div>
+
+        <!-- Main Content -->
+        <p class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">
+            A new community platform is launching soon!
+        </p>
+        <p class="text-gray-500 mb-8">
+            We are working hard to connect the Greek diaspora in the UK. Get ready for news, events, and resources.
+        </p>
+
+        <!-- Countdown Timer Section -->
+        <div id="countdown" class="grid grid-cols-4 gap-4 mb-10">
+            <div class="bg-blue-100 p-3 rounded-lg">
+                <div id="days" class="text-3xl md:text-5xl font-bold text-blue-600">00</div>
+                <div class="text-xs font-medium text-blue-500 mt-1 uppercase">Days</div>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-lg">
+                <div id="hours" class="text-3xl md:text-5xl font-bold text-blue-600">00</div>
+                <div class="text-xs font-medium text-blue-500 mt-1 uppercase">Hours</div>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-lg">
+                <div id="minutes" class="text-3xl md:text-5xl font-bold text-blue-600">00</div>
+                <div class="text-xs font-medium text-blue-500 mt-1 uppercase">Minutes</div>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-lg">
+                <div id="seconds" class="text-3xl md:text-5xl font-bold text-blue-600">00</div>
+                <div class="text-xs font-medium text-blue-500 mt-1 uppercase">Seconds</div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <button onclick="subscribeClicked()" class="cta-button w-full bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+            Notify Me When Launched
+        </button>
+        <p id="message-box" class="mt-4 text-sm text-green-600 opacity-0 transition-opacity duration-500">
+            <!-- Message will appear here -->
+        </p>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Set the launch date (e.g., 30 days from now for a placeholder)
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 30); // Set 30 days from today
+
+        // Select the DOM elements
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const messageBox = document.getElementById('message-box');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate.getTime() - now;
+
+            // Calculations for time components
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+
+            // If the countdown is finished
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById('countdown').innerHTML = '<p class="text-3xl font-bold text-blue-600">WE ARE LIVE!</p>';
+                document.querySelector('.cta-button').textContent = 'Visit the New Site';
+                document.querySelector('.cta-button').onclick = () => {
+                    // Placeholder action for going live
+                    messageBox.textContent = 'Redirecting you now...';
+                    messageBox.classList.add('opacity-100');
+                };
+            }
+        }
+
+        // Run the function immediately and then every second
+        updateCountdown();
+        const interval = setInterval(updateCountdown, 1000);
+
+
+        // 2. JavaScript for the Call to Action button
+        function subscribeClicked() {
+            // In a real app, this would send an email address to a server (like a Cloudflare Worker or database)
+            
+            // Display confirmation message in a nice message box instead of using alert()
+            messageBox.textContent = "Thanks for your interest! We'll notify you soon.";
+            messageBox.classList.remove('opacity-0');
+            messageBox.classList.add('opacity-100');
+
+            // Hide the message after 4 seconds
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0');
+            }, 4000);
+        }
+
+    </script>
+</body>
+</html>
